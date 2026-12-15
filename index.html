@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#17152b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="hogwarts-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hogwarts Sorting"><title>Hogwarts Sorting Ceremony</title>
+<style>
+:root{--gold:#e8c878;--cream:#fff8e8;--muted:#c9c2d8}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#302447,#17152b 55%,#0e0d18);color:var(--cream);font-family:Georgia,serif;padding:14px}
+.wrap{max-width:650px;margin:auto}header{text-align:center;padding:14px 8px}
+.crest-logo{width:92px;height:104px;margin:0 auto 10px;display:block}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;color:var(--gold);font:12px Arial}
+h1{font-size:clamp(27px,7vw,42px);margin:10px 0;color:var(--gold)}
+.sub{color:var(--muted);font:15px/1.5 Arial}
+.card{background:linear-gradient(145deg,#2a2541,#1b192d);border:1px solid #8c754b;border-radius:22px;padding:clamp(18px,5vw,30px);box-shadow:0 18px 50px #0006}
+.hidden{display:none!important}.field{width:100%;padding:15px;border-radius:12px;border:1px solid #71678c;background:#151326;color:white;font-size:16px;margin:15px 0}
+.btn{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(90deg,#b88d43,#efd58e);color:#211a2d;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+.secondary{background:transparent;border:1px solid #a99bbd;color:var(--cream)}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font:13px Arial;gap:10px}
+.progressline{height:7px;background:#49415e;border-radius:99px;overflow:hidden;margin:10px 0 20px}.progressfill{height:100%;background:var(--gold);width:0}
+.question{font-size:clamp(21px,5vw,27px);line-height:1.3;margin:20px 0}
+.options{display:grid;gap:11px}.option{width:100%;text-align:left;border:1px solid #655a7e;background:#292541;color:var(--cream);padding:15px;border-radius:13px;font:15px/1.4 Arial;cursor:pointer}
+.option:focus,.option:hover{border-color:var(--gold);background:#39314e}
+.result{text-align:center}.house-icon{width:150px;height:168px;margin:10px auto 16px;display:block}
+.result h2{font-size:34px;color:var(--gold);margin:8px}.traits{font:bold 14px/1.8 Arial;color:var(--gold);margin:12px auto}
+.desc{font:15px/1.7 Arial;color:var(--muted);max-width:490px;margin:12px auto}.quote{font-style:italic;color:#f1dca8;margin:18px}
+.note,footer{font:12px/1.5 Arial;color:#aaa1bb;text-align:center;margin-top:18px}footer{color:#8f87a4;padding:18px}
+.house-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 4px}
+.house-mini{background:#171525;border:1px solid #514666;border-radius:12px;padding:9px 3px;text-align:center;font:10px Arial;color:#e9dfce}
+.house-mini svg{width:38px;height:43px;display:block;margin:0 auto 5px}
+</style></head>
+<body><main class="wrap">
+<header>
+<svg class="crest-logo" viewBox="0 0 120 140" role="img" aria-label="Hogwarts castle crest">
+ <path d="M12 8H108L101 91Q60 132 19 91Z" fill="#241d35" stroke="#e8c878" stroke-width="4"/>
+ <path d="M20 18H100V84Q60 119 20 84Z" fill="#332847" stroke="#b58a52" stroke-width="1.5"/>
+ <path d="M30 83V51L42 40V54L53 29L64 54V44L76 37V53L91 44V83Z" fill="#e8c878"/>
+ <path d="M48 83V65Q60 53 72 65V83Z" fill="#241d35"/>
+ <path d="M57 83V69H63V83" fill="#e8c878"/>
+ <path d="M25 93Q60 126 95 93" fill="none" stroke="#e8c878" stroke-width="2"/>
+ <text x="60" y="108" fill="#fff3cf" font-size="9" text-anchor="middle" font-family="Georgia">HOGWARTS</text>
+</svg>
+<div class="eyebrow">The Sorting Ceremony</div><h1>Which Hogwarts House Are You?</h1>
+<div class="sub">A little magic. Seven questions. One house to call your own.</div>
+</header>
+<section id="welcome" class="card">
+<div style="text-align:center;font-size:46px">🪄</div><h2 style="text-align:center;color:var(--gold)">Welcome to Hogwarts!</h2>
+<p class="sub" style="text-align:center">Enter your name, answer honestly, and let the Sorting Hat reveal your house.</p>
+<input id="playerName" class="field" maxlength="30" placeholder="Your name (optional)">
+<button class="btn" id="startBtn">Begin the sorting</button>
+<div class="house-row" aria-label="The four Hogwarts houses">
+<div class="house-mini"><svg viewBox="0 0 50 56"><path d="M5 3H45L42 39L25 53L8 39Z" fill="#8f1d2c" stroke="#e8c878" stroke-width="2"/><text x="25" y="35" font-size="25" text-anchor="middle">🦁</text></svg>GRYFFINDOR</div>
+<div class="house-mini"><svg viewBox="0 0 50 56"><path d="M5 3H45L42 39L25 53L8 39Z" fill="#244c78" stroke="#c9b57a" stroke-width="2"/><text x="25" y="35" font-size="25" text-anchor="middle">🦅</text></svg>RAVENCLAW</div>
+<div class="house-mini"><svg viewBox="0 0 50 56"><path d="M5 3H45L42 39L25 53L8 39Z" fill="#b58a22" stroke="#eee0a8" stroke-width="2"/><text x="25" y="35" font-size="25" text-anchor="middle">🦡</text></svg>HUFFLEPUFF</div>
+<div class="house-mini"><svg viewBox="0 0 50 56"><path d="M5 3H45L42 39L25 53L8 39Z" fill="#236044" stroke="#b9d1bd" stroke-width="2"/><text x="25" y="35" font-size="25" text-anchor="middle">🐍</text></svg>SLYTHERIN</div>
+</div>
+<p class="note">Offline play • No internet or sign-in needed • Players take turns on this phone</p>
+</section>
+<section id="quiz" class="card hidden"><div class="meta"><span id="playerLabel"></span><span id="counter"></span></div><div class="progressline"><div id="progress" class="progressfill"></div></div><div id="question" class="question"></div><div id="options" class="options"></div></section>
+<section id="result" class="card result hidden">
+<div class="eyebrow">The Sorting Hat has decided</div><svg id="houseIcon" class="house-icon" viewBox="0 0 150 170" role="img" aria-label="House crest">
+<path id="shield" d="M10 8H140L130 112Q75 162 20 112Z" fill="#8f1d2c" stroke="#e8c878" stroke-width="5"/>
+<path d="M20 18H130L122 105Q75 145 28 105Z" fill="none" stroke="#f4dca1" stroke-width="2"/>
+<text id="houseAnimal" x="75" y="93" font-size="65" text-anchor="middle">🦁</text>
+<path d="M35 120Q75 151 115 120" fill="none" stroke="#f4dca1" stroke-width="2"/>
+</svg>
+<div class="sub" id="forPlayer"></div><h2 id="houseName"></h2><div id="traits" class="traits"></div><p id="description" class="desc"></p><p id="quote" class="quote"></p>
+<button class="btn" id="againBtn">Next player</button><button class="btn secondary" id="homeBtn">Back to start</button><p class="note">Pass the phone to the next player. Their answers start fresh.</p>
+</section><footer>HOGWARTS • SORTING CEREMONY</footer></main>
+<script>
+const houses={
+Gryffindor:{animal:"🦁",color:"#8f1d2c",traits:"COURAGE • BRAVERY • DETERMINATION",desc:"You are bold, brave, and ready to stand up for what matters. You face challenges head-on and aren't afraid to take the first step.",quote:"“Courage begins when you choose to act.”"},
+Ravenclaw:{animal:"🦅",color:"#244c78",traits:"WISDOM • CREATIVITY • CURIOSITY",desc:"You are curious, thoughtful, and full of ideas. You love discovering how things work, asking questions, and finding clever solutions.",quote:"“A curious mind can unlock any mystery.”"},
+Hufflepuff:{animal:"🦡",color:"#b58a22",traits:"LOYALTY • KINDNESS • FAIRNESS",desc:"You are loyal, caring, and dependable. You value friendship, treat people fairly, and know that small acts of kindness matter.",quote:"“A little kindness can make a big difference.”"},
+Slytherin:{animal:"🐍",color:"#236044",traits:"AMBITION • RESOURCEFULNESS • LEADERSHIP",desc:"You are determined, resourceful, and strategic. You set goals, think ahead, and find smart ways to turn your plans into reality.",quote:"“Know your goal, make your plan, make it happen.”"}};
+const questions=[
+["You find a mysterious door in Hogwarts. What do you do?",[["Open it immediately and explore!","Gryffindor"],["Study the symbols before entering.","Ravenclaw"],["Find a friend to explore with me.","Hufflepuff"],["Think of all possible risks first.","Slytherin"]]],
+["Your friend is being treated unfairly. What would you do?",[["Stand up for my friend immediately.","Gryffindor"],["Find a clever way to solve the problem.","Ravenclaw"],["Listen and support my friend.","Hufflepuff"],["Make a plan to fix the situation.","Slytherin"]]],
+["You have one free afternoon at Hogwarts. What sounds best?",[["Try an exciting new adventure.","Gryffindor"],["Explore the library and discover secrets.","Ravenclaw"],["Spend time with my closest friends.","Hufflepuff"],["Work on a personal goal or project.","Slytherin"]]],
+["During a difficult group project, what role do you take?",[["The brave one who takes the lead.","Gryffindor"],["The creative one with new ideas.","Ravenclaw"],["The supportive one who brings everyone together.","Hufflepuff"],["The strategic one who organizes everything.","Slytherin"]]],
+["You discover a magical object with unknown powers. What interests you most?",[["The adventure it might lead to.","Gryffindor"],["The secrets and knowledge behind it.","Ravenclaw"],["How it could help someone.","Hufflepuff"],["How powerful and useful it could become.","Slytherin"]]],
+["Which compliment would make you happiest?",[["You are incredibly courageous!","Gryffindor"],["You are so intelligent and creative!","Ravenclaw"],["You are such a loyal friend!","Hufflepuff"],["You are ambitious and determined!","Slytherin"]]],
+["You are facing your biggest challenge. What keeps you going?",[["My courage to face the unknown.","Gryffindor"],["My curiosity to find the answer.","Ravenclaw"],["The people I care about.","Hufflepuff"],["My determination to achieve my goal.","Slytherin"]]]
+];
+let index=0,scores={},player="";const el=id=>document.getElementById(id);
+function show(which){["welcome","quiz","result"].forEach(id=>el(id).classList.toggle("hidden",id!==which))}
+function start(){player=el("playerName").value.trim();index=0;scores={Gryffindor:0,Ravenclaw:0,Hufflepuff:0,Slytherin:0};el("playerLabel").textContent=player||"New player";show("quiz");render()}
+function render(){let [q,answers]=questions[index];el("counter").textContent=`Question ${index+1} of 7`;el("progress").style.width=`${index/7*100}%`;el("question").textContent=q;el("options").innerHTML="";answers.forEach(([label,house])=>{let b=document.createElement("button");b.className="option";b.textContent=label;b.onclick=()=>choose(house);el("options").appendChild(b)})}
+function choose(house){scores[house]++;index++;if(index<7)render();else finish()}
+function finish(){let max=Math.max(...Object.values(scores)),tied=Object.keys(scores).filter(h=>scores[h]===max),house=tied[Math.floor(Math.random()*tied.length)],h=houses[house];el("shield").setAttribute("fill",h.color);el("houseAnimal").textContent=h.animal;el("houseIcon").setAttribute("aria-label",house+" crest");el("forPlayer").textContent=player?`${player}, your Hogwarts house is...`:"Your Hogwarts house is...";el("houseName").textContent=house;el("traits").textContent=h.traits;el("description").textContent=h.desc;el("quote").textContent=h.quote;el("progress").style.width="100%";show("result")}
+el("startBtn").onclick=start;el("againBtn").onclick=()=>{el("playerName").value="";start()};el("homeBtn").onclick=()=>{el("playerName").value="";show("welcome")};
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+</script></body></html>

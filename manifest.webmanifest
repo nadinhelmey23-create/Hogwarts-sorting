@@ -1,0 +1,21 @@
+{
+  "name": "Hogwarts Sorting Ceremony",
+  "short_name": "Hogwarts",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17152b",
+  "theme_color": "#17152b",
+  "icons": [
+    {
+      "src": "./hogwarts-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./hogwarts-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
